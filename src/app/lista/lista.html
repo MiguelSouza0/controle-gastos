@@ -16,11 +16,19 @@
   </select>
 </section>
 
+@if (service.erro()) {
+  <p class="mb-4 rounded-lg bg-red-50 p-4 text-red-700">{{ service.erro() }}</p>
+}
+
 <div class="space-y-2">
   <!-- 3 -->
   @for (gasto of filtrados(); track gasto.id) {
     <app-gasto-card [gasto]="gasto" (remover)="service.remover($event)" />
   } @empty {
-    <p class="py-8 text-center text-gray-500">Nenhum gasto cadastrado.</p>
+    @if (!service.erro()) {
+      <p class="py-8 text-center text-gray-500">
+        {{ filtro() ? 'Nenhum gasto nesta categoria.' : 'Nenhum gasto cadastrado.' }}
+      </p>
+    }
   }
 </div>

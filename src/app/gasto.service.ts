@@ -11,10 +11,15 @@ export class GastoService {
 
   // 1
   readonly gastos = signal<Gasto[]>([]);
+  readonly erro = signal('');
 
   // 7
   carregar() {
-    this.http.get<Gasto[]>(this.url).subscribe((gastos) => this.gastos.set(gastos));
+    this.erro.set('');
+    this.http.get<Gasto[]>(this.url).subscribe({
+      next: (gastos) => this.gastos.set(gastos),
+      error: () => this.erro.set('Não foi possível carregar os gastos. A API está rodando?'),
+    });
   }
 
   buscar(id: string) {
@@ -30,8 +35,9 @@ export class GastoService {
   }
 
   remover(id: number) {
-    this.http
-      .delete(`${this.url}/${id}`)
-      .subscribe(() => this.gastos.update((lista) => lista.filter((g) => g.id !== id)));
+    this.http.delete(`${this.url}/${id}`).subscribe({
+      next: () => this.gastos.update((lista) => lista.filter((g) => g.id !== id)),
+      error: () => this.erro.set('Não foi possível excluir o gasto.'),
+    });
   }
 }

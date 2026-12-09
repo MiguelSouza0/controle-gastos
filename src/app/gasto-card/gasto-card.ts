@@ -12,4 +12,10 @@ import { Gasto } from '../gasto';
 export class GastoCard {
   readonly gasto = input.required<Gasto>();
   readonly remover = output<number>();
+
+  excluir() {
+    if (confirm(`Excluir "${this.gasto().descricao}"?`)) {
+      this.remover.emit(this.gasto().id);
+    }
+  }
 }
