@@ -1,0 +1,26 @@
+<section class="mb-4 flex items-center justify-between rounded-lg bg-white p-4 shadow">
+  <div>
+    <p class="text-sm text-gray-500">Total</p>
+    <p class="text-2xl font-bold text-emerald-700">{{ total() | currency: 'BRL' }}</p>
+  </div>
+
+  <select
+    class="rounded border p-2"
+    [value]="filtro()"
+    (change)="filtro.set($any($event.target).value)"
+  >
+    <option value="">Todas as categorias</option>
+    @for (categoria of categorias; track categoria) {
+      <option [value]="categoria">{{ categoria }}</option>
+    }
+  </select>
+</section>
+
+<div class="space-y-2">
+  <!-- 3 -->
+  @for (gasto of filtrados(); track gasto.id) {
+    <app-gasto-card [gasto]="gasto" (remover)="service.remover($event)" />
+  } @empty {
+    <p class="py-8 text-center text-gray-500">Nenhum gasto cadastrado.</p>
+  }
+</div>

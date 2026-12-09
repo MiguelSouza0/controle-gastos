@@ -1,0 +1,15 @@
+<div class="flex items-center justify-between rounded-lg bg-white p-4 shadow">
+  <div>
+    <p class="font-medium">{{ gasto().descricao }}</p>
+    <p class="text-sm text-gray-500">
+      {{ gasto().categoria }} · {{ gasto().data | date: 'dd/MM/yyyy' : 'UTC' }}
+    </p>
+  </div>
+
+  <div class="flex items-center gap-4">
+    <!-- 3 -->
+    <span class="font-bold">{{ gasto().valor | currency: 'BRL' }}</span>
+    <a class="text-emerald-700 hover:underline" [routerLink]="['/editar', gasto().id]">Editar</a>
+    <button class="text-red-600 hover:underline" (click)="remover.emit(gasto().id)">Excluir</button>
+  </div>
+</div>
